@@ -1,0 +1,10 @@
+/* Legal links in the footer's bottom line. */
+.landing-footer-bottom a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-footer-bottom a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/resources', priority: 0.7 },
     { path: '/help', priority: 0.6 },
     { path: '/contact', priority: 0.5 },
+    { path: '/privacy', priority: 0.3 },
+    { path: '/terms', priority: 0.3 },
   ];
   return [
     ...core.map((p) => ({

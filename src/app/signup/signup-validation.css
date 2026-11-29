@@ -16,3 +16,18 @@
   font-size: 0.8rem;
   color: #c62828;
 }
+
+.signup-terms a,
+.signup-privacy-note a {
+  font-weight: 600;
+  color: #0d9f57;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.signup-privacy-note {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-muted, #6b7280);
+}

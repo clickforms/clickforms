@@ -386,13 +386,33 @@ function SignupFormInner() {
           disabled={isSubmitting}
           data-field="terms"
         />
-        <span>I agree to the Clickforms Terms of Use and Privacy Policy.</span>
+        <span>
+          I agree to the Clickforms{' '}
+          <Link href="/terms" target="_blank" rel="noopener noreferrer">
+            Terms of Use
+          </Link>{' '}
+          and{' '}
+          <Link href="/privacy" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </Link>
+          .
+        </span>
       </label>
       {fieldErrors.terms ? (
         <p className="signup-terms-error" role="alert">
           {fieldErrors.terms}
         </p>
       ) : null}
+
+      {/* Collection notice (Australian Privacy Principle 5): what we collect here and why. */}
+      <p className="signup-privacy-note">
+        We use these details to set up and secure your account and to contact you about it. Your
+        data is stored in Australia and never sold. See our{' '}
+        <Link href="/privacy" target="_blank" rel="noopener noreferrer">
+          Privacy Policy
+        </Link>
+        .
+      </p>
 
       <button className="button signup-submit" type="submit" disabled={!canSubmit}>
         {isSubmitting ? 'Creating workspace…' : 'Create organisation'}

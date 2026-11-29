@@ -8,6 +8,7 @@ import {
   YouTubeIcon,
 } from '@/components/landing/landing-icons';
 import { SOLUTIONS } from '@/lib/seo/solutions';
+import './landing-footer.css';
 
 const SOCIAL_LINKS = [
   { label: 'Facebook', href: '#', icon: FacebookIcon },
@@ -52,6 +53,8 @@ export function LandingFooter() {
           <Link href="/resources">Resources</Link>
           <Link href="/help">FAQ</Link>
           <Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
         </div>
         <div className="landing-footer-col">
           <p className="landing-footer-col-title">Account</p>
@@ -71,7 +74,10 @@ export function LandingFooter() {
       </div>
       <div className="landing-container landing-footer-bottom">
         <p>© {new Date().getFullYear()} Clickforms. All rights reserved.</p>
-        <p>Built for regulated, detail-heavy workflows.</p>
+        <p>
+          <Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms of Use</Link> ·
+          Data hosted in Australia
+        </p>
       </div>
     </footer>
   );

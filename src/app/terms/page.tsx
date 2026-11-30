@@ -3,8 +3,12 @@ import Link from 'next/link';
 import { getServerSession } from 'next-auth';
 import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingNav } from '@/components/landing/landing-nav';
-import { LandingPageHero } from '@/components/landing/landing-page-hero';
-import { LegalDocument, type LegalSection, LegalValue } from '@/components/legal/legal-document';
+import {
+  LegalDocument,
+  LegalHero,
+  type LegalSection,
+  LegalValue,
+} from '@/components/legal/legal-document';
 import { authOptions } from '@/lib/auth';
 import { LEGAL, TERMS_UPDATED } from '@/lib/legal';
 import { pageMetadata } from '@/lib/seo/site';
@@ -212,27 +216,32 @@ export default async function TermsPage() {
   return (
     <div className="landing">
       <LandingNav isAuthenticated={Boolean(session?.user)} />
-      <LandingPageHero
-        eyebrow="Legal"
+      <LegalHero
         title="Terms of Use"
-        lead="The agreement between your organisation and Clickforms, in plain language."
+        lead="The agreement between your organisation and Clickforms."
+        current="Terms of Use"
       />
       <LegalDocument
         updated={TERMS_UPDATED}
-        summary={
-          <>
-            <h2>The short version</h2>
-            <ul>
-              <li>Your forms and the responses you collect belong to your organisation.</li>
-              <li>
-                You are responsible for collecting information lawfully and telling people how
-                you’ll use it.
-              </li>
-              <li>Paid plans renew until cancelled, and you can export your data at any time.</li>
-            </ul>
-          </>
-        }
+        highlights={[
+          {
+            icon: 'file',
+            title: 'Your data is yours',
+            text: 'Your forms and the responses you collect belong to your organisation.',
+          },
+          {
+            icon: 'shield',
+            title: 'Collect it responsibly',
+            text: 'You decide what to ask and tell people how their information is used.',
+          },
+          {
+            icon: 'card',
+            title: 'Simple billing',
+            text: 'Paid plans renew until cancelled, and you can export your data any time.',
+          },
+        ]}
         sections={sections()}
+        otherDocument={{ href: '/privacy', label: 'Privacy Policy' }}
       />
       <LandingFooter />
     </div>

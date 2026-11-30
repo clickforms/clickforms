@@ -3,8 +3,12 @@ import Link from 'next/link';
 import { getServerSession } from 'next-auth';
 import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingNav } from '@/components/landing/landing-nav';
-import { LandingPageHero } from '@/components/landing/landing-page-hero';
-import { LegalDocument, type LegalSection, LegalValue } from '@/components/legal/legal-document';
+import {
+  LegalDocument,
+  LegalHero,
+  type LegalSection,
+  LegalValue,
+} from '@/components/legal/legal-document';
 import { authOptions } from '@/lib/auth';
 import { LEGAL, PRIVACY_POLICY_UPDATED } from '@/lib/legal';
 import { pageMetadata } from '@/lib/seo/site';
@@ -336,33 +340,37 @@ export default async function PrivacyPage() {
   return (
     <div className="landing">
       <LandingNav isAuthenticated={Boolean(session?.user)} />
-      <LandingPageHero
-        eyebrow="Legal"
+      <LegalHero
         title="Privacy Policy"
-        lead="How we collect, use and protect personal information, in plain language."
+        lead="How we collect, use and protect personal information."
+        current="Privacy Policy"
       />
       <LegalDocument
         updated={PRIVACY_POLICY_UPDATED}
-        summary={
-          <>
-            <h2>The short version</h2>
-            <ul>
-              <li>
-                Your data is hosted in Australia (Sydney). We never sell it, and we don’t use
-                advertising or tracking tools.
-              </li>
-              <li>
-                Answers submitted through a form belong to the organisation that sent the form. We
-                store them for that organisation and only to run the service.
-              </li>
-              <li>
-                You can ask to see or correct your information at any time:{' '}
+        highlights={[
+          {
+            icon: 'pin',
+            title: 'Stored in Australia',
+            text: 'Your account data, forms and responses are hosted in Sydney.',
+          },
+          {
+            icon: 'eye',
+            title: 'Never sold, never tracked',
+            text: 'No advertising or analytics trackers, and we never sell personal information.',
+          },
+          {
+            icon: 'user',
+            title: 'You stay in control',
+            text: (
+              <>
+                Ask to see or correct your information any time at{' '}
                 <LegalValue value={LEGAL.privacyEmail} />.
-              </li>
-            </ul>
-          </>
-        }
+              </>
+            ),
+          },
+        ]}
         sections={sections()}
+        otherDocument={{ href: '/terms', label: 'Terms of Use' }}
       />
       <LandingFooter />
     </div>

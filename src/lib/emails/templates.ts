@@ -414,3 +414,56 @@ export function prefillReturnedEmail(params: {
     text,
   };
 }
+
+/** Sent when Stripe reports a paid invoice (first payment and every renewal). Links to Stripe's
+ * own hosted receipt / tax invoice and its PDF, which carry the official GST breakdown. */
+export function paymentReceiptEmail(params: {
+  organizationName: string;
+  amount: string;
+  paidAt: Date;
+  invoiceNumber: string | null;
+  description: string | null;
+  periodLabel: string | null;
+  receiptUrl: string | null;
+  pdfUrl: string | null;
+  billingUrl: string;
+}): RenderedEmail {
+  const paidLabel = params.paidAt.toLocaleDateString('en-AU', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Australia/Sydney',
+  });
+  const details = [
+    ...(params.invoiceNumber
+      ? [{ label: 'Invoice', value: escapeHtml(params.invoiceNumber) }]
+      : []),
+    { label: 'Date paid', value: escapeHtml(paidLabel) },
+    ...(params.description ? [{ label: 'Plan', value: escapeHtml(params.description) }] : []),
+    ...(params.periodLabel
+      ? [{ label: 'Billing period', value: escapeHtml(params.periodLabel) }]
+      : []),
+    { label: 'Amount paid', value: escapeHtml(params.amount), emphasis: true },
+  ];
+  const { html, text } = renderEmailLayout({
+    preheader: `We received your payment of ${params.amount}. Thank you.`,
+    heading: 'Payment received',
+    paragraphs: [
+      `Thanks for your payment. Your Clickforms subscription for <strong>${escapeHtml(params.organizationName)}</strong> is active.`,
+    ],
+    details,
+    cta: params.receiptUrl
+      ? { label: 'View receipt', url: params.receiptUrl }
+      : { label: 'View billing', url: params.billingUrl },
+    secondaryLink: params.pdfUrl
+      ? { label: 'Download tax invoice (PDF)', url: params.pdfUrl }
+      : undefined,
+    footnote:
+      'Your receipt and tax invoice are issued by Stripe, our payment provider. You can see every invoice any time under Organisation → Billing.',
+  });
+  return {
+    subject: `Payment received: ${params.amount} for Clickforms`,
+    html,
+    text,
+  };
+}

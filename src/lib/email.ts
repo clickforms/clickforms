@@ -26,7 +26,8 @@ export type EmailKind =
   | 'form_share'
   | 'form_prefill'
   | 'prefill_returned'
-  | 'two_factor_code';
+  | 'two_factor_code'
+  | 'payment_receipt';
 
 interface SendEmailParams {
   to: string;

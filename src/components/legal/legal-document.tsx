@@ -101,7 +101,7 @@ export function LegalHero({
         </nav>
         <h1>{title}</h1>
         <p>{lead}</p>
-        <div className="legal-hero-tabs" role="navigation" aria-label="Legal documents">
+        <nav className="legal-hero-tabs" aria-label="Legal documents">
           <Link
             href="/privacy"
             className={
@@ -124,7 +124,7 @@ export function LegalHero({
           >
             Terms of Use
           </Link>
-        </div>
+        </nav>
       </div>
     </header>
   );

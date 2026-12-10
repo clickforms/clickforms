@@ -29,6 +29,11 @@ export interface EmailLayoutParams {
   cta?: { label: string; url: string };
   /** Extra fine-print shown below the CTA in a muted, smaller font (e.g. "link expires in..."). */
   footnote?: string;
+  /** Label/value rows shown as a summary table before the CTA (e.g. a payment receipt).
+   * Values must already be escaped by the caller. The last row can be emphasised as a total. */
+  details?: { label: string; value: string; emphasis?: boolean }[];
+  /** A secondary text link shown under the CTA button. */
+  secondaryLink?: { label: string; url: string };
 }
 
 /** Renders both the HTML and plain-text bodies for a transactional email in one call. */
@@ -40,7 +45,28 @@ export function renderEmailLayout({
   messageCallout,
   cta,
   footnote,
+  details,
+  secondaryLink,
 }: EmailLayoutParams): { html: string; text: string } {
+  const detailsHtml = details?.length
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 4px 0 8px; border: 1px solid ${BORDER}; border-radius: 10px; border-collapse: separate; overflow: hidden;">
+        ${details
+          .map(
+            (row, index) => `<tr>
+          <td style="padding: 11px 16px; font-size: 14px; color: ${TEXT_MUTED};${index > 0 ? ` border-top: 1px solid ${BORDER};` : ''}${row.emphasis ? ' background-color: #f8fafc;' : ''}">${row.label}</td>
+          <td align="right" style="padding: 11px 16px; font-size: ${row.emphasis ? '16px' : '14px'}; font-weight: ${row.emphasis ? '700' : '600'}; color: ${TEXT_DARK};${index > 0 ? ` border-top: 1px solid ${BORDER};` : ''}${row.emphasis ? ' background-color: #f8fafc;' : ''}">${row.value}</td>
+        </tr>`,
+          )
+          .join('')}
+      </table>`
+    : '';
+
+  const secondaryLinkHtml = secondaryLink
+    ? `<p style="margin: -12px 0 20px; text-align: center; font-size: 14px;">
+        <a href="${secondaryLink.url}" style="color: ${LAVENDER}; font-weight: 600; text-decoration: none;">${secondaryLink.label}</a>
+      </p>`
+    : '';
+
   const bodyHtml = paragraphs
     .map((paragraph) => `<p style="${P_STYLE}">${paragraph}</p>`)
     .join('\n');
@@ -121,7 +147,9 @@ export function renderEmailLayout({
                 <h1 style="margin: 0 0 16px; font-size: 20px; font-weight: 700; color: ${TEXT_DARK}; text-align: ${headingAlign};">${heading}</h1>
                 ${bodyHtml}
                 ${messageCalloutHtml}
+                ${detailsHtml}
                 ${ctaHtml}
+                ${secondaryLinkHtml}
                 ${footnoteHtml}
               </td>
             </tr>
@@ -147,7 +175,11 @@ export function renderEmailLayout({
     '',
     ...paragraphs.map(stripHtml),
     ...(messageCallout ? [stripHtml(messageCallout), ''] : []),
+    ...(details?.length
+      ? [...details.map((row) => `${row.label}: ${stripHtml(row.value)}`), '']
+      : []),
     ...(cta ? [`${cta.label}: ${cta.url}`] : []),
+    ...(secondaryLink ? [`${secondaryLink.label}: ${secondaryLink.url}`] : []),
     ...(footnote ? ['', stripHtml(footnote)] : []),
   ];
 

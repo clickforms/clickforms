@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
+import { sendPaymentReceipt } from '@/lib/billing/receipt';
 import { getStripe, getWebhookSecret } from '@/lib/billing/stripe';
 import { syncSubscriptionById } from '@/lib/billing/sync';
 import { prisma } from '@/lib/db';
@@ -82,6 +83,10 @@ export async function POST(request: Request): Promise<NextResponse> {
       where: { stripeEventId: event.id },
       data: { processedAt: new Date(), error: null },
     });
+    // Only after the event is marked processed, so a Stripe retry can't send a second receipt.
+    if (event.type === 'invoice.paid') {
+      await sendPaymentReceipt(event.data.object);
+    }
     return NextResponse.json({ received: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
